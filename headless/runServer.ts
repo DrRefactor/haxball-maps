@@ -1,3 +1,4 @@
+import { createCommentator } from "./commentator";
 import puppeteer from "puppeteer";
 import { buildSync } from "esbuild";
 
@@ -22,6 +23,8 @@ await page.goto("https://www.haxball.com/headless");
 
 // HBInit is initialized in deferred script, let's wait for it
 await page.waitForFunction(() => "HBInit" in window);
+
+await page.exposeFunction("matchQuip", createCommentator());
 
 await page.addScriptTag({
   content: compiledBot,

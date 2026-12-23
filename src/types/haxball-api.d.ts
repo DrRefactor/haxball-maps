@@ -61,6 +61,8 @@ type Room = {
   onPlayerChat?: (player: Player, message: string) => boolean | void;
   onPlayerBallKick?: (player: Player) => void;
   onTeamGoal?: (team: number) => void;
+  onPositionsReset?: () => void;
+  onStadiumChange?: (name: string, byPlayer: Player | null) => void;
   onGameStart?: (byPlayer: Player | null) => void;
   onGameStop?: (byPlayer: Player | null) => void;
   onPlayerAdminChange?: (
